@@ -21,7 +21,7 @@ A Ecommerce API foi desenvolvida com Spring Boot e PostgreSQL, seguindo uma arqu
 - [x] Consulta de pedido por ID com itens, produtos e tags
 - [x] Validação de usuário, produto e itens do pedido
 - [x] Carga inicial de produtos e tags
-- [x] Documentação interativa com Swagger/OpenAPI e com o arquivo `docs.html` (Bruno API Docs)
+- [x] Documentação interativa com Swagger/OpenAPI e com o arquivo `index.html` (Bruno API Docs)
 
 ## Tecnologias utilizadas
 
@@ -32,7 +32,7 @@ A Ecommerce API foi desenvolvida com Spring Boot e PostgreSQL, seguindo uma arqu
 - **Maven:** Gerenciamento de dependências e build (com Maven Wrapper).
 - **Docker / Docker Compose:** Provisionamento do banco PostgreSQL.
 - **Springdoc OpenAPI:** Documentação interativa dos endpoints (Swagger UI).
-- **Bruno:** Coleção de requisições documentada no `docs.html` (Bruno API Docs).
+- **Bruno:** Coleção de requisições documentada no `index.html` (Bruno API Docs).
 
 ## Modelagem das entidades
 
@@ -182,16 +182,16 @@ Com a aplicação em execução, a documentação OpenAPI fica disponível em:
 - Swagger UI: http://localhost:8080/swagger-ui.html
 - OpenAPI JSON: http://localhost:8080/v3/api-docs
 
-#### Bruno API Docs (`docs.html`)
+#### Bruno API Docs (`index.html`)
 
-O arquivo `docs.html` na raiz contém uma coleção do Bruno embutida, com as requisições da API (`Users`: Create User, Get User, Delete User; `Order`: List Order, Get Order Id, Create Order) e a variável de ambiente `localhost` apontando para `http://localhost:8080`. Ele carrega o Bruno API Docs via CDN e pode ser aberto no navegador de duas formas:
+O arquivo `index.html` na raiz contém uma coleção do Bruno embutida, com as requisições da API (`Users`: Create User, Get User, Delete User; `Order`: List Order, Get Order Id, Create Order) e a variável de ambiente `localhost` apontando para `http://localhost:8080`. Ele carrega o Bruno API Docs via CDN e pode ser aberto no navegador de duas formas:
 
-1. Diretamente pelo navegador (duplo clique em `docs.html`); ou
+1. Diretamente pelo navegador (duplo clique em `index.html`); ou
 2. Servindo a pasta do projeto localmente:
 
 ```bash
 python3 -m http.server 3000
-# abra http://localhost:3000/docs.html
+# abra http://localhost:3000/index.html
 ```
 
 É necessário conexão com a internet para carregar os scripts do CDN do Bruno.
@@ -433,7 +433,7 @@ src/
 
 docker/docker-compose.yml
 Dockerfile
-docs.html
+index.html
 pom.xml
 LICENSE
 README.md
