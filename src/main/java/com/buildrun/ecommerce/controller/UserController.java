@@ -27,9 +27,7 @@ public class UserController {
     @GetMapping(path = "/{userId}")
     public ResponseEntity<UserEntity> findById(@PathVariable("userId") UUID userId) {
         var user = userService.findById(userId);
-        return user.isPresent() ?
-                ResponseEntity.ok(user.get()):
-                ResponseEntity.noContent().build();
+        return user.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.noContent().build());
     }
 
     @DeleteMapping(path = "/{userId}")

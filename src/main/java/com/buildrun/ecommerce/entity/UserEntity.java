@@ -37,14 +37,6 @@ public class UserEntity {
         this.userId = userId;
     }
 
-    public String getName() {
-        return fullName;
-    }
-
-    public void setName(String fullName) {
-        this.fullName = fullName;
-    }
-
     public String getFullName() {
         return fullName;
     }
