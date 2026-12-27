@@ -21,7 +21,7 @@ A Ecommerce API foi desenvolvida com Spring Boot e PostgreSQL, seguindo uma arqu
 - [x] Consulta de pedido por ID com itens, produtos e tags
 - [x] Validação de usuário, produto e itens do pedido
 - [x] Carga inicial de produtos e tags
-- [x] Documentação interativa da API com Swagger/OpenAPI
+- [x] Documentação interativa com Swagger/OpenAPI e com o arquivo `docs.html` (Bruno API Docs)
 
 ## Tecnologias utilizadas
 
@@ -32,6 +32,7 @@ A Ecommerce API foi desenvolvida com Spring Boot e PostgreSQL, seguindo uma arqu
 - **Maven:** Gerenciamento de dependências e build (com Maven Wrapper).
 - **Docker / Docker Compose:** Provisionamento do banco PostgreSQL.
 - **Springdoc OpenAPI:** Documentação interativa dos endpoints (Swagger UI).
+- **Bruno:** Coleção de requisições documentada no `docs.html` (Bruno API Docs).
 
 ## Modelagem das entidades
 
@@ -181,6 +182,20 @@ Com a aplicação em execução, a documentação OpenAPI fica disponível em:
 - Swagger UI: http://localhost:8080/swagger-ui.html
 - OpenAPI JSON: http://localhost:8080/v3/api-docs
 
+#### Bruno API Docs (`docs.html`)
+
+O arquivo `docs.html` na raiz contém uma coleção do Bruno embutida, com as requisições da API (`Users`: Create User, Get User, Delete User; `Order`: List Order, Get Order Id, Create Order) e a variável de ambiente `localhost` apontando para `http://localhost:8080`. Ele carrega o Bruno API Docs via CDN e pode ser aberto no navegador de duas formas:
+
+1. Diretamente pelo navegador (duplo clique em `docs.html`); ou
+2. Servindo a pasta do projeto localmente:
+
+```bash
+python3 -m http.server 3000
+# abra http://localhost:3000/docs.html
+```
+
+É necessário conexão com a internet para carregar os scripts do CDN do Bruno.
+
 ### Corpos das requisições e respostas
 
 #### Cadastrar usuário — `POST /users`
@@ -287,13 +302,27 @@ git clone https://github.com/ysraelbaruk/ecommerce.git
 cd ecommerce
 ```
 
-### 2. Subir o banco de dados com Docker
+### 2. Subir banco e aplicação com Docker
+
+Na raiz do repositório, execute:
 
 ```bash
-docker compose -f docker/docker-compose.yml up -d
+docker compose -f docker/docker-compose.yml up -d --build
 ```
 
-Isso sobe um PostgreSQL em `localhost:5433` com o banco `ecommercedb`, usuário `myuser` e senha `secret`, já configurados em `src/main/resources/application.properties`. Para usar outro banco, ajuste as credenciais nesse arquivo.
+Isso sobe um PostgreSQL em `localhost:5433` (banco `ecommercedb`, usuário `myuser` e senha `secret`, já configurados em `src/main/resources/application.properties`) e constrói a imagem da aplicação a partir do `Dockerfile`, expondo-a em http://localhost:8080.
+
+O `Dockerfile` é multi-stage: no primeiro estágio (`eclipse-temurin:25-jdk`) baixa as dependências com `./mvnw dependency:go-offline` e empacota o jar com `./mvnw -DskipTests package`; no segundo estágio (`eclipse-temurin:25-jre`) copia o jar para a imagem final e o executa com `java -jar app.jar` na porta 8080. O `.dockerignore` deixa o contexto de build mais leve, excluindo `.git`, `.idea`, `target`, `docker` e a documentação.
+
+Comandos úteis:
+
+```bash
+docker compose -f docker/docker-compose.yml ps       # status dos containers
+docker compose -f docker/docker-compose.yml logs -f app  # logs da aplicação
+docker compose -f docker/docker-compose.yml down    # derruba os containers
+```
+
+Para subir apenas o banco e executar a aplicação localmente, use `docker compose -f docker/docker-compose.yml up -d postgres` e siga para o passo 3. Para usar outro banco, ajuste as credenciais em `application.properties`.
 
 ```properties
 spring.datasource.url=jdbc:postgresql://localhost:5433/ecommercedb
@@ -403,6 +432,8 @@ src/
     └── EcommerceApplicationTests.java
 
 docker/docker-compose.yml
+Dockerfile
+docs.html
 pom.xml
 LICENSE
 README.md

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecommerce - API Documentation</title>
+    <style>
+        body { margin: 0; padding: 0; }
+        #bruno-api-docs { width: 100vw; height: 100vh; }
+    </style>
+    <link rel="stylesheet" href="https://cdn.usebruno.com/api-docs/api-docs.css">
+    <script src="https://cdn.usebruno.com/api-docs/api-docs.js"></script>
+</head>
+<body>
+    <div id="bruno-api-docs"></div>
+    <script>
+        const collectionData = "opencollection: 1.0.0\ninfo:\n  name: Ecommerce\nconfig:\n  proxy:\n    inherit: true\n    config:\n      protocol: http\n      hostname: ''\n      port: ''\n      auth:\n        username: ''\n        password: ''\n      bypassProxy: ''\n  environments:\n    - name: env\n      variables:\n        - name: localhost\n          value: http://localhost:8080\nitems:\n  - info:\n      name: Users\n      type: folder\n      seq: 1\n    request:\n      auth: inherit\n    items:\n      - info:\n          name: Create User\n          type: http\n          seq: 1\n        http:\n          method: POST\n          url: '{{localhost}}/users'\n          body:\n            type: json\n            data: |-\n              {\n                \"fullName\":\"Bruno\",\n                \"address\":\"Clarendon\",\n                \"number\":\"95\",\n                \"complement\":\"Center\"\n              }\n          auth: inherit\n        settings:\n          encodeUrl: true\n          timeout: 0\n          followRedirects: true\n          maxRedirects: 5\n          forwardAuthorizationHeader: false\n      - info:\n          name: Get User\n          type: http\n          seq: 2\n        http:\n          method: GET\n          url: '{{localhost}}/users/030d1cdf-e842-4bca-a121-b8a153547176'\n          auth: inherit\n        settings:\n          encodeUrl: true\n          timeout: 0\n          followRedirects: true\n          maxRedirects: 5\n          forwardAuthorizationHeader: false\n      - info:\n          name: Delete User\n          type: http\n          seq: 3\n        http:\n          method: DELETE\n          url: '{{localhost}}/users/00941619-9fbf-4afe-9aa7-a5412a64efb0'\n          auth: inherit\n        settings:\n          encodeUrl: true\n          timeout: 0\n          followRedirects: true\n          maxRedirects: 5\n          forwardAuthorizationHeader: false\n  - info:\n      name: Order\n      type: folder\n      seq: 2\n    request:\n      auth: inherit\n    items:\n      - info:\n          name: List Order\n          type: http\n          seq: 2\n        http:\n          method: GET\n          url: '{{localhost}}/orders'\n          auth: inherit\n        settings:\n          encodeUrl: true\n          timeout: 0\n          followRedirects: true\n          maxRedirects: 5\n          forwardAuthorizationHeader: false\n      - info:\n          name: Get Order Id\n          type: http\n          seq: 3\n        http:\n          method: GET\n          url: '{{localhost}}/orders/4'\n          auth: inherit\n        settings:\n          encodeUrl: true\n          timeout: 0\n          followRedirects: true\n          maxRedirects: 5\n          forwardAuthorizationHeader: false\n      - info:\n          name: Create Order\n          type: http\n          seq: 4\n        http:\n          method: POST\n          url: '{{localhost}}/orders'\n          body:\n            type: json\n            data: |-\n              {\n                \"userId\": \"030d1cdf-e842-4bca-a121-b8a153547176\",\n                \"items\": [\n                  {\n                    \"productId\": 1,\n                    \"quantity\": 1\n                  },\n                  {\n                    \"productId\": 2,\n                    \"quantity\": 1\n                  },\n                  {\n                    \"productId\": 3, \n                    \"quantity\": 1\n                  }\n                ]\n              }\n          auth: inherit\n        settings:\n          encodeUrl: true\n          timeout: 0\n          followRedirects: true\n          maxRedirects: 5\n          forwardAuthorizationHeader: false\nbundled: true\nextensions:\n  bruno:\n    ignore:\n      - node_modules\n      - .git\n    exportedAt: '2026-12-27T00:10:35.251Z'\n    exportedUsing: Bruno/4.4.0\n";
+        Bruno.apiDocs(document.getElementById('bruno-api-docs'), {
+            content: collectionData,
+            theme: 'light'
+        });
+    </script>
+</body>
+</html>
